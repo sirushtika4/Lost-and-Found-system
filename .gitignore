@@ -9,3 +9,19 @@ dist
 build
 .DS_Store
 Thumbs.db
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+crash.*.log
+
+# SSH private keys and certificates
+azure_jenkins
+azure_jenkins*
+*.pem
+*.key
+*.ppk
