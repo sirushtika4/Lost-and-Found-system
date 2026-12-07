@@ -1,0 +1,44 @@
+---
+- name: Configure Lost and Found Azure VM
+  hosts: azure_vm
+  become: true
+
+  tasks:
+    - name: Install required packages
+      ansible.builtin.apt:
+        name:
+          - git
+          - docker-ce
+          - docker-ce-cli
+          - containerd.io
+          - docker-compose-plugin
+        state: present
+        update_cache: true
+
+    - name: Ensure Docker service is running
+      ansible.builtin.systemd:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Add Azure user to Docker group
+      ansible.builtin.user:
+        name: azureuser
+        groups: docker
+        append: true
+
+    - name: Ensure swap is configured permanently
+      ansible.builtin.mount:
+        path: none
+        src: /swapfile
+        fstype: swap
+        opts: sw
+        state: present
+
+    - name: Create application deployment directory
+      ansible.builtin.file:
+        path: /opt/lost-found
+        state: directory
+        owner: azureuser
+        group: docker
+        mode: '0755'

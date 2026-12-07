@@ -1,0 +1,30 @@
+services:
+  backend:
+    image: sirushtika4/lost-found-backend:azure
+    container_name: lost-found-backend
+    env_file:
+      - .env
+    environment:
+      PORT: "5000"
+      NODE_ENV: production
+    expose:
+      - "5000"
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  frontend:
+    image: sirushtika4/lost-found-frontend:azure
+    container_name: lost-found-frontend
+    expose:
+      - "8080"
+    restart: unless-stopped
+    networks:
+      - app-network
+    depends_on:
+      - backend
+
+networks:
+  app-network:
+    external: true
+    name: lost-and-found-system_default

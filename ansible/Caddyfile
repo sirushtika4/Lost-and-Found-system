@@ -1,0 +1,12 @@
+172-198-57-70.sslip.io {
+    encode zstd gzip
+
+    @api path /api/*
+    handle @api {
+        reverse_proxy lost-found-backend:5000
+    }
+
+    handle {
+        reverse_proxy lost-found-frontend:8080
+    }
+}
