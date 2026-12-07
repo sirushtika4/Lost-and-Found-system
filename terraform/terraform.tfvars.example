@@ -1,0 +1,13 @@
+subscription_id = "YOUR_AZURE_SUBSCRIPTION_ID"
+
+location          = "centralindia"
+resource_location = "indiasouthcentral"
+
+vm_size       = "Standard_B2ats_v2"
+admin_username = "azureuser"
+
+ssh_public_key = "REPLACE_WITH_YOUR_SSH_PUBLIC_KEY"
+
+ssh_allowed_ips = [
+  "YOUR_PUBLIC_IP/32"
+]
